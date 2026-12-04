@@ -1,31 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-    SUMO Activity-Based Mobility Generator
-
-    Author: Lara CODECA
-
-    This program and the accompanying materials are made available under the
-    terms of the Eclipse Public License 2.0 which is available at
-    http://www.eclipse.org/legal/epl-2.0.
+<!-- generated on 2026-12-04T12:02:39.422366+01:00 by Eclipse SUMO sumo v1_29_0+0016-3033e2d13a5
 -->
 
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
         <net-file value="osm.net.xml"/>
-        <route-files value=""/>
         <additional-files value="osm_polygons.add.xml,basic.vType.xml,osm_stops.add.xml,osm_complete_parking_areas.add.xml,osm_parking_rerouters.add.xml,osm_taxi_stands.add.xml,osm_taxi_rerouters.add.xml"/>
     </input>
 
-    <time>
-        <begin value="0.0"/>
-        <step-length value="1"/>
-        <end value="86400.0"/>
-    </time>
-
     <output>
-        <output-prefix value='output.'/>
+        <output-prefix value="output."/>
         <summary-output value="summary.xml"/>
         <person-summary-output value="person.summary.xml"/>
         <tripinfo-output value="tripinfo.xml"/>
@@ -33,69 +19,65 @@
         <statistic-output value="statistics.xml"/>
     </output>
 
+    <time>
+        <begin value="0.0"/>
+        <end value="86400.0"/>
+        <step-length value="1"/>
+    </time>
+
     <processing>
-        <collision.action value="teleport"/>
+        <lateral-resolution value="0.8"/>
         <ignore-junction-blocker value="60"/>
         <ignore-route-errors value="true"/>
-        <lateral-resolution value="0.8"/>
+        <collision.action value="teleport"/>
+        <time-to-teleport value="300"/>
         <max-depart-delay value="900"/>
         <time-to-impatience value="120"/>
-        <time-to-teleport value="300"/>
-
         <parking.maneuver value="true"/>
+    </processing>
 
+    <routing>
+        <routing-algorithm value="astar"/>
+        <device.rerouting.probability value="1"/>
+        <device.rerouting.period value="300"/>
+        <device.rerouting.pre-period value="300"/>
+        <device.rerouting.bike-speeds value="true"/>
+        <person-device.rerouting.probability value="1"/>
+        <person-device.rerouting.period value="300"/>
+    </routing>
+
+    <persons>
         <pedestrian.model value="striping"/>
+        <pedestrian.striping.stripe-width value="0.55"/>
         <pedestrian.striping.dawdling value="0.2"/>
         <pedestrian.striping.jamtime value="60"/>
         <pedestrian.striping.jamtime.crossing value="10"/>
         <pedestrian.striping.reserve-oncoming value="0.25"/>
         <pedestrian.striping.reserve-oncoming.junctions value="0.34"/>
-        <pedestrian.striping.stripe-width value="0.55"/>
-
         <ride.stop-tolerance value="25"/>
-
-    </processing>
-
-    <routing>
-        <routing-algorithm value="astar"/>
-
-        <device.rerouting.probability value="1"/>
-        <device.rerouting.period value="300"/>
-        <device.rerouting.pre-period value="300"/>
-        <device.rerouting.bike-speeds value="true"/>
-
-        <person-device.rerouting.probability value="1"/>
-        <person-device.rerouting.period value="300"/>
-
         <persontrip.walkfactor value="0.75"/>
-        <persontrip.taxi.waiting-time value="300"/>
         <persontrip.transfer.car-walk value="parkingAreas,allJunctions"/>
         <persontrip.transfer.taxi-walk value="parkingAreas,allJunctions"/>
         <persontrip.transfer.walk-taxi value="parkingAreas,allJunctions"/>
-    </routing>
-
-    <taxi_device>
-        <!-- The dispatch algorithm [greedy|greedyClosest|greedyShared|routeExtension|traci] -->
-        <device.taxi.dispatch-algorithm value="greedy"/>
-        <!-- Write information from the dispatch algorithm to FILE -->
-        <device.taxi.dispatch-algorithm.output value="taxi.dispatch.xml"/>
-        <!-- Load dispatch algorithm parameters in format KEY1:VALUE1[,KEY2:VALUE] -->
-        <device.taxi.dispatch-algorithm.params value=""/>
-        <!-- The period between successive calls to the dispatcher -->
-        <device.taxi.dispatch-period value="60"/>
-        <!-- The behavior of idle taxis [stop|randomCircling] -->
-        <device.taxi.idle-algorithm value="stop"/>
-        <!-- Write information from the idling algorithm to FILE -->
-        <device.taxi.idle-algorithm.output value="taxi.idle.xml"/>
-    </taxi_device>
+        <persontrip.taxi.waiting-time value="300"/>
+    </persons>
 
     <report>
         <verbose value="true"/>
-        <no-step-log value="false"/>
-        <duration-log.statistics value="true"/>
-        <duration-log.disable value="false"/>
+        <xml-validation value="never"/>
         <no-warnings value="false"/>
+        <duration-log.disable value="false"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="false"/>
     </report>
+
+    <taxi_device>
+        <device.taxi.dispatch-algorithm value="greedy"/>
+        <device.taxi.dispatch-algorithm.output value="taxi.dispatch.xml"/>
+        <device.taxi.dispatch-period value="60"/>
+        <device.taxi.idle-algorithm value="stop"/>
+        <device.taxi.idle-algorithm.output value="taxi.idle.xml"/>
+    </taxi_device>
 
     <random_number>
         <seed value="42"/>

@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-    SUMO Activity-Based Mobility Generator
-
-    Author: Lara CODECA
-
-    This program and the accompanying materials are made available under the
-    terms of the Eclipse Public License 2.0 which is available at
-    http://www.eclipse.org/legal/epl-2.0.
+<!-- generated on 2026-12-04T12:02:39.438739+01:00 by Eclipse SUMO sumo v1_29_0+0016-3033e2d13a5
 -->
 
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
@@ -20,30 +13,19 @@
 
     <time>
         <begin value="0.0"/>
-        <step-length value="0.5"/>
         <end value="86400.0"/>
+        <step-length value="0.5"/>
     </time>
 
     <processing>
-        <collision.action value="teleport"/>
+        <lateral-resolution value="0.8"/>
         <ignore-junction-blocker value="60"/>
         <ignore-route-errors value="true"/>
-        <lateral-resolution value="0.8"/>
+        <collision.action value="teleport"/>
+        <time-to-teleport value="300"/>
         <max-depart-delay value="900"/>
         <time-to-impatience value="120"/>
-        <time-to-teleport value="300"/>
-
         <parking.maneuver value="true"/>
-
-        <pedestrian.model value="striping"/>
-        <pedestrian.striping.dawdling value="0.2"/>
-        <pedestrian.striping.jamtime value="60"/>
-        <pedestrian.striping.jamtime.crossing value="10"/>
-        <pedestrian.striping.reserve-oncoming value="0.25"/>
-        <pedestrian.striping.reserve-oncoming.junctions value="0.34"/>
-        <pedestrian.striping.stripe-width value="0.55"/>
-
-        <ride.stop-tolerance value="25"/>
     </processing>
 
     <routing>
@@ -51,30 +33,40 @@
         <device.rerouting.period value="300"/>
         <device.rerouting.pre-period value="300"/>
         <device.rerouting.bike-speeds value="true"/>
-
         <person-device.rerouting.probability value="1"/>
         <person-device.rerouting.period value="300"/>
+    </routing>
 
+    <persons>
+        <pedestrian.model value="striping"/>
+        <pedestrian.striping.stripe-width value="0.55"/>
+        <pedestrian.striping.dawdling value="0.2"/>
+        <pedestrian.striping.jamtime value="60"/>
+        <pedestrian.striping.jamtime.crossing value="10"/>
+        <pedestrian.striping.reserve-oncoming value="0.25"/>
+        <pedestrian.striping.reserve-oncoming.junctions value="0.34"/>
+        <ride.stop-tolerance value="25"/>
         <persontrip.walkfactor value="0.75"/>
-        <persontrip.taxi.waiting-time value="300"/>
         <persontrip.transfer.car-walk value="parkingAreas,ptStops,allJunctions"/>
         <persontrip.transfer.taxi-walk value="parkingAreas,ptStops,allJunctions"/>
         <persontrip.transfer.walk-taxi value="parkingAreas,ptStops,allJunctions"/>
-    </routing>
+        <persontrip.taxi.waiting-time value="300"/>
+    </persons>
+
+    <report>
+        <verbose value="false"/>
+        <xml-validation value="never"/>
+        <no-warnings value="true"/>
+        <duration-log.disable value="true"/>
+        <duration-log.statistics value="false"/>
+        <no-step-log value="true"/>
+    </report>
 
     <taxi_device>
         <device.taxi.dispatch-algorithm value="greedy"/>
         <device.taxi.dispatch-period value="60"/>
         <device.taxi.idle-algorithm value="randomCircling"/>
     </taxi_device>
-
-    <report>
-        <verbose value="false"/>
-        <no-step-log value="true"/>
-        <duration-log.statistics value="false"/>
-        <duration-log.disable value="true"/>
-        <no-warnings value="true"/>
-    </report>
 
     <random_number>
         <seed value="42"/>

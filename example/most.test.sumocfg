@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!--
-    SUMO Activity-Based Mobility Generator
-
-    Author: Lara CODECA
-
-    This program and the accompanying materials are made available under the
-    terms of the Eclipse Public License 2.0 which is available at
-    http://www.eclipse.org/legal/epl-2.0.
+<!-- generated on 2026-12-04T12:02:39.454839+01:00 by Eclipse SUMO sumo v1_29_0+0016-3033e2d13a5
 -->
 
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
@@ -18,12 +11,6 @@
         <additional-files value="MoSTScenario/tools/out/most.busstops.add.xml,MoSTScenario/tools/out/most.trainstops.add.xml,MoSTScenario/tools/out/most.parking.add.xml,MoSTScenario/tools/out/most.rerouters.add.xml,MoSTScenario/scenario/in/add/basic.vType.xml"/>
     </input>
 
-    <time>
-        <begin value="0.0"/>
-        <step-length value="0.5"/>
-        <end value="86400.0"/>
-    </time>
-
     <output>
         <output-prefix value="most/sim/example."/>
         <summary-output value="summary.xml"/>
@@ -33,38 +20,45 @@
         <vehroute-output.route-length value="true"/>
         <vehroute-output.write-unfinished value="true"/>
         <vehroute-output.skip-ptlines value="true"/>
-        <!-- <vehroute-output.exit-times value="true"/> -->
-        <stop-output value="stop.out.xml"/>
         <lanechange-output value="lanechanges.out.xml"/>
         <lanechange-output.started value="true"/>
         <lanechange-output.ended value="true"/>
+        <stop-output value="stop.out.xml"/>
     </output>
 
+    <time>
+        <begin value="0.0"/>
+        <end value="86400.0"/>
+        <step-length value="0.5"/>
+    </time>
+
     <processing>
-        <ignore-route-errors value="true"/>
-        <!-- <lateral-resolution value="0.8"/> -->
         <lateral-resolution value="0.3"/>
         <ignore-junction-blocker value="10"/>
-        <collision.action value="none"/> <!-- teleport -->
-        <time-to-teleport value="300"/> <!-- -1 -->
-        <!-- <max-depart-delay value="900"/> -->
+        <ignore-route-errors value="true"/>
+        <collision.action value="none"/>
+        <time-to-teleport value="300"/>
         <time-to-impatience value="120"/>
-        <pedestrian.model value="striping"/>
-        <pedestrian.striping.stripe-width value="0.55"/>
-        <pedestrian.striping.jamtime value="60"/>
         <default.emergencydecel value="decel"/>
     </processing>
 
     <routing>
-        <persontrip.transfer.car-walk value="parkingAreas,ptStops"/>
         <device.rerouting.probability value="1"/>
         <device.rerouting.period value="300"/>
         <device.rerouting.pre-period value="300"/>
         <device.rerouting.threads value="4"/>
     </routing>
 
+    <persons>
+        <pedestrian.model value="striping"/>
+        <pedestrian.striping.stripe-width value="0.55"/>
+        <pedestrian.striping.jamtime value="60"/>
+        <persontrip.transfer.car-walk value="parkingAreas,ptStops"/>
+    </persons>
+
     <report>
         <verbose value="true"/>
+        <xml-validation value="never"/>
         <log value="sumo.debug.log"/>
         <duration-log.statistics value="true"/>
         <no-step-log value="true"/>
