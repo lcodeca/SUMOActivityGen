@@ -18,12 +18,14 @@ Depending on the OSM file and the requirements, additional parameters can be use
   *  2 - Run [ptlines2flows.py](https://github.com/eclipse/sumo/blob/master/tools/ptlines2flows.py).
   *  3 - Generate parking areas using [generateParkingAreasFromOSM.py](../generateParkingAreasFromOSM.py).
   *  4 - Generate parking area rerouters using [generateParkingAreaRerouters.py](https://github.com/eclipse/sumo/blob/master/tools/generateParkingAreaRerouters.py).
-  *  5 - Extract TAZ from administrative boundaries using [generateTAZBuildingsFromOSM.py](../generateTAZBuildingsFromOSM.py).
-  *  6 - Generate OD-matrix using [generateAmitranFromTAZWeights.py](../generateAmitranFromTAZWeights.py)
-  *  7 - Generate SUMOActivityGen defaults using [generateDefaultsActivityGen.py](../generateDefaultsActivityGen.py).
-  *  8 - Run the actual activity generation using [activitygen.py](../activitygen.py).
-  *  9 - Launch SUMO.
-  * 10 - Report.
+  *  5 - Generate taxi stands using [generateTaxiStandsFromOSM.py](../generateTaxiStandsFromOSM.py).
+  *  6 - Generate taxi stand rerouters.
+  *  7 - Extract TAZ from administrative boundaries using [generateTAZBuildingsFromOSM.py](../generateTAZBuildingsFromOSM.py).
+  *  8 - Generate OD-matrix using [generateAmitranFromTAZWeights.py](../generateAmitranFromTAZWeights.py).
+  *  9 - Generate SUMOActivityGen defaults using [generateDefaultsActivityGen.py](../generateDefaultsActivityGen.py).
+  * 10 - Run the activity generation using [activitygen.py](../activitygen.py).
+  * 11 - Launch SUMO.
+  * 12 - Report.
 * `--profiling` is used to enable the Python 3 cProfile feature.
 * `--no-profiling` is the default option and it disables the Python 3 cProfile feature.
 
@@ -83,6 +85,37 @@ The complete list of parameters is:
 * `--od-amitran` is the OD matrix in Amitran format.
 * `--out` is the output file.
 * `--population` is the number of entities to generate.
+
+### Model morning and evening commutes
+
+Step 9 writes `osm_activitygen.json` to the output directory. Edit this file to control when people travel. Each mobility slice has an `activityChains` list that selects which people follow each schedule and which travel modes they use.
+
+For example, add the following definition to `activities` to model an 08:00 work start and an eight-hour workday. For each timing distribution, `m` is the mean and `s` is the standard deviation in seconds.
+
+```json
+{
+    "P-Work": {
+        "start": {"m": 28800, "s": 1800},
+        "duration": {"m": 28800, "s": 1800}
+    }
+}
+```
+
+For each commuter slice you want to model, replace its `activityChains` list with this example. The probability of 1.0 assigns the chain to the entire slice. Use lower probabilities and additional chains to represent a mixture of schedules. Keep the chain probabilities in that slice summing to 1.0.
+
+```json
+[
+    [1.0, ["Home", "P-Work", "Home"], [["passenger", 1.0]]]
+]
+```
+
+SAGA estimates travel time to work and uses it to calculate a morning departure before the sampled work start. The sampled work duration determines when the return trip can start, around 16:00 in this example. Compare simulated vehicle counts against local measurements when choosing start times, durations, and how many travelers use each chain.
+
+Use the same OSM file and output directory to regenerate routes, run SUMO, and update the report from step 10.
+
+```sh
+python3 scenarioFromOSM.py --osm file.osm --out target_directory --from-step 10
+```
 
 ## Report: sagaActivityReport.py
 
