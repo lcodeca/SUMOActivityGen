@@ -13,6 +13,8 @@ import argparse
 import os
 import sys
 import xml.etree.ElementTree
+
+from shapely.geometry import Polygon
 from tqdm import tqdm
 
 if "SUMO_HOME" in os.environ:
@@ -118,20 +120,49 @@ class ParkingAreasFromOSMGenerator:
         return dict_xml
 
     def _filter_parkings(self):
-        """Retrieve all the parking lots from a OSM structure."""
-
-        for node in tqdm(self._osm["node"]):
-            parking = False
-            if "tag" not in list(node.keys()):
-                continue
-            for tag in node["tag"]:
-                if self._is_parkings(tag):
-                    parking = True
-            if parking:
-                x_coord, y_coord = self._net.convertLonLat2XY(node["lon"], node["lat"])
-                node["x"] = x_coord
-                node["y"] = y_coord
+        """Retrieve parking nodes and parking areas mapped as closed ways."""
+        nodes = {node["id"]: node for node in self._osm.get("node", [])}
+        for node in tqdm(nodes.values()):
+            if any(self._is_parkings(tag) for tag in node.get("tag", [])):
+                node["x"], node["y"] = self._net.convertLonLat2XY(
+                    node["lon"], node["lat"]
+                )
                 self._osm_parkings[node["id"]] = node
+
+        for way in tqdm(self._osm.get("way", [])):
+            tags = {tag["k"]: tag["v"] for tag in way.get("tag", [])}
+            if tags.get("area") == "no" or tags.get("amenity") not in (
+                "parking",
+                "motorcycle_parking",
+            ):
+                continue
+
+            refs = [node["ref"] for node in way.get("nd", [])]
+            if (
+                len(refs) < 4
+                or refs[0] != refs[-1]
+                or any(ref not in nodes for ref in refs)
+            ):
+                continue
+
+            polygon = Polygon(
+                [
+                    self._net.convertLonLat2XY(nodes[ref]["lon"], nodes[ref]["lat"])
+                    for ref in refs[:-1]
+                ]
+            )
+            if not polygon.is_valid:
+                continue
+
+            x_coord, y_coord = polygon.representative_point().coords[0]
+            # Node and way IDs are distinct namespaces in OSM.
+            parking_id = f"way-{way['id']}"
+            self._osm_parkings[parking_id] = {
+                "id": parking_id,
+                "x": x_coord,
+                "y": y_coord,
+                "tag": way["tag"],
+            }
 
         print("Gathered {} parking lots.".format(len(list(self._osm_parkings.keys()))))
 
