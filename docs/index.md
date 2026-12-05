@@ -20,6 +20,8 @@ Documentation in [docs/ScenarioGeneration.md](ScenarioGeneration.md).
 
 `python3 scenarioFromOSM.py --osm file.osm --out target_directory`
 
+Use `--taxi-fleet` to set the fleet size in the configuration generated in step 9. Use `--taxi-stand-default-capacity` to set the capacity of stands with no `capacity` tag in step 5. OSM capacity tags take precedence.
+
 Optional parameters:
 
 ```
@@ -30,6 +32,8 @@ Optional parameters:
                         Number of people plans to generate.
   --taxi-fleet TAXI_FLEET
                         Size of the taxi fleet.
+  --taxi-stand-default-capacity TAXI_STAND_DEFAULT_CAPACITY
+                        Capacity for taxi stands with no OSM capacity tag.
   --density DENSITY     Average population density in square kilometers.
   --single-taz          Ignore administrative boundaries and generate only one
                         TAZ.

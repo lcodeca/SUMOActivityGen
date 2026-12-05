@@ -76,6 +76,11 @@ def get_options(cmd_args=None):
         help="Size of the taxi fleet.",
     )
     parser.add_argument(
+        "--taxi-stand-default-capacity",
+        type=int,
+        help="Capacity for taxi stands with no OSM capacity tag.",
+    )
+    parser.add_argument(
         "--density",
         type=float,
         dest="density",
@@ -187,7 +192,13 @@ def get_options(cmd_args=None):
         "contained in the sumo/tools/contributed/saga folder.",
     )
     parser.set_defaults(local_defaults=False)
-    return parser.parse_args(cmd_args)
+    options = parser.parse_args(cmd_args)
+    if (
+        options.taxi_stand_default_capacity is not None
+        and options.taxi_stand_default_capacity < 0
+    ):
+        parser.error("--taxi-stand-default-capacity must be non-negative")
+    return options
 
 
 ## netconvert
@@ -364,7 +375,7 @@ def _call_generate_parking_area_rerouters(processes):
     generateParkingAreaRerouters.main(rerouters_options)
 
 
-def _call_generate_taxi_stands_from_osm(filename):
+def _call_generate_taxi_stands_from_osm(filename, default_capacity=None):
     """Call directly generateTaxiStandsFromOSM from SUMOActivityGen."""
     stands_options = [
         "--osm",
@@ -374,6 +385,8 @@ def _call_generate_taxi_stands_from_osm(filename):
         "--out",
         DEFAULT_TAXI_STANDS_XML,
     ]
+    if default_capacity is not None:
+        stands_options.extend(["--default-capacity", str(default_capacity)])
     generateTaxiStandsFromOSM.main(stands_options)
 
 
@@ -611,7 +624,9 @@ def main(cmd_args):
 
     if args.from_step <= 5 and args.to_step >= 5:
         print("Extract taxi stands from OpenStreetMap.")
-        _call_generate_taxi_stands_from_osm(args.osm_file)
+        _call_generate_taxi_stands_from_osm(
+            args.osm_file, args.taxi_stand_default_capacity
+        )
 
     if args.from_step <= 6 and args.to_step >= 6:
         print(
