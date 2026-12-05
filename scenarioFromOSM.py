@@ -477,12 +477,13 @@ def _add_rou_to_default_sumocfg():
             route_files += item + ","
     route_files = route_files.strip(",")
 
-    xml_tree = ElementTree.parse(DEFAULT_SUMOCFG).getroot()
-    for field in xml_tree.iter("route-files"):
-        ## it should be only one, tho.
-        field.attrib["value"] = route_files
-    new_sumocfg = ElementTree.ElementTree(xml_tree)
-    new_sumocfg.write(open(DEFAULT_SUMOCFG, "wb"))
+    xml_tree = ElementTree.parse(DEFAULT_SUMOCFG)
+    inputs = xml_tree.find("input")
+    route_files_option = inputs.find("route-files")
+    if route_files_option is None:
+        route_files_option = ElementTree.SubElement(inputs, "route-files")
+    route_files_option.set("value", route_files)
+    xml_tree.write(DEFAULT_SUMOCFG)
 
 
 def _call_sumo(gui=False):
